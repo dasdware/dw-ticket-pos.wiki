@@ -17,14 +17,14 @@ A `Ticket` is the basic set of data for tickets that can be purchased for an `Ev
 This describes actually purchased tickets of a certain ticket type. It mainly contains a reference to the `ticket` and uses it as a template. In addition it knows how many tickets of that type have been purchased in its `count` property.
  - `ticket: Ticket`: Reference to the ticket that is purchased.
  - `count: Integer`: Count of the purchases of this ticket.
- - `price: Integer`: The whole price of the ticket purchase. Normally, that can be calculated from `ticket.price * count`.
- - `virtualPrice: Integer`: The whole virtual price of the ticket purchase. Normally, that can be calculated from `ticket.virtualPrice * count`.
+ - `price: Integer`: The whole price of the ticket purchase. Can be calculated from `ticket.price * count`.
+ - `virtualPrice: Integer`: The whole virtual price of the ticket purchase. Can be calculated from `ticket.virtualPrice * count`.
 
 ## TicketEntries
- - `entries: TicketEntry[]`
- - `count: Integer`
- - `price: Integer`
- - `realPrice: Integer`
+This describes the actually purchased tickets over all available ticket types. How many tickets are actually bought per type can be seen in the `entries` list.
+ - `entries: TicketEntry[]`: The tickets that were purchased per available ticket type.
+ - `price: Integer`: The overall price of tickets in this purchase. Can be calculated by summing up the `price` of all `entries`.
+ - `realPrice: Integer`: The overall virtual price of tickets in this purchase. Can be calculated by summing up the `virtualPrice` of all `entries`.
  
 
 
