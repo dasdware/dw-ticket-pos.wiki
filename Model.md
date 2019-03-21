@@ -1,3 +1,5 @@
+This page describes the data model used for representing events, tickets and booking operations.
+
 # Basic Types
 ## Ticket
  - `name: String`: The name of the ticket. Can be something like "Full price" or "Reduced".
