@@ -1,7 +1,5 @@
-# Model
-
-## Basic Types
-### Ticket
+# Basic Types
+## Ticket
  - `name: String`: The name of the ticket. Can be something like "Full price" or "Reduced".
  - `price: Integer`: The price of the ticket. This is the amount of money the customer has to pay
    for the ticket.
@@ -10,13 +8,13 @@
    same as `price`. Using a differing virtual price allows the ticket seller to implement reduced
    or free tickets on his or her own costs, while the real price is billed.
 
-## Interfaces
-### TicketEntry
+# Interfaces
+## TicketEntry
  - `ticket: Ticket`
  - `count: Integer`
  - `price: Integer`
  - `realPrice: Integer`
-### TicketEntries
+## TicketEntries
  - `entries: TicketEntry[]`
  - `count: Integer`
  - `price: Integer`
@@ -25,7 +23,7 @@
 
 
 
-## Overall model structure
+# Overall model structure
 
 
 
