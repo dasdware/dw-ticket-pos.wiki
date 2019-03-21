@@ -1,7 +1,10 @@
 This page describes the data model used for representing events, tickets and booking operations.
 
 # Basic Types
+
 ## Ticket
+A `Ticket` is the basic set of data for tickets that can be purchased for an `Event`. A ticket is always immutable and a set of available tickets is chosen when creating a new event. Tickets are stored in a central repository but copied over to the new event. From then on, they belong to the event. The original tickets in the repository can still be changed, but these changes are not reflected in any previously created event.
+
  - `name: String`: The name of the ticket. Can be something like "Full price" or "Reduced".
  - `price: Integer`: The price of the ticket. This is the amount of money the customer has to pay
    for the ticket.
