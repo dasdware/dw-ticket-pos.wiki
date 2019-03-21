@@ -24,20 +24,36 @@ This describes actually purchased tickets of a certain ticket type. It mainly co
 This describes the actually purchased tickets over all available ticket types. How many tickets are actually bought per type can be seen in the `entries` list.
  - `entries: TicketEntry[]`: The tickets that were purchased per available ticket type.
  - `price: Integer`: The overall price of tickets in this purchase. Can be calculated by summing up the `price` of all `entries`.
- - `realPrice: Integer`: The overall virtual price of tickets in this purchase. Can be calculated by summing up the `virtualPrice` of all `entries`.
- 
-
-
+ - `virtualPrice: Integer`: The overall virtual price of tickets in this purchase. Can be calculated by summing up the `virtualPrice` of all `entries`.
 
 # Overall model structure
+## Event
+ - `name: String`
+ - `timestamp: DateTime`
+ - `availableTickets: Ticket[]`
+ - `summary: Summary`
+ - `bookings: Booking[]`
 
+## Summary [implements TicketEntries]
+ - `event: Event`
+ - `entries: SummaryTicket[]`
+ - `price: Integer`
+ - `virtualPrice: Integer`
 
+## SummaryTicket [implements TicketEntry]
+ - `ticket: Ticket`
+ - `count: Integer`
+ - `price: Integer`
+ - `virtualPrice: Integer`
 
-```
-Event
--> availableTickets: Ticket[]
--> summary: Summary
-  -> tickets: SummaryTicket[]
--> bookings: Booking[]
-  -> tickets: BookingTicket[] 
-```
+## Booking [implements TicketEntries]
+ - `entries: SummaryTicket[]`
+ - `price: Integer`
+ - `virtualPrice: Integer`
+ - `commit(): void`
+
+## BookingTicket [implements TicketEntry]
+ - `ticket: Ticket`
+ - `count: Integer`
+ - `price: Integer`
+ - `virtualPrice: Integer`
