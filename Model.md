@@ -28,6 +28,7 @@ This describes the actually purchased tickets over all available ticket types. H
 
 # Overall model structure
 ## Event
+The central element that will mostly be worked with. An event has a number of available `Ticket`s which are assigned (and copied to the event) during creation and will not change from thereon. After that, `Booking`s can be added to the event. After a booking has been added, it cannot be modified any more.
  - `name: String`
  - `timestamp: DateTime`
  - `availableTickets: Ticket[]`
