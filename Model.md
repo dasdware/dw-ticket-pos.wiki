@@ -37,6 +37,7 @@ The central element that will mostly be worked with. An event has a number of av
  - `createBooking(): Booking` - Creates a new booking. Once the booking is completed, it can be committed to the event permanently by calling `Booking.commit()`.
 
 ## Summary [implements TicketEntries]
+Summarizes all `Booking`s of the `event` the summary belongs to. From the outside it looks like a `TicketEntries` collection, but it cannot be manipulated. For example, the `price` of the summary is the sum of alle `price`s from all `bookings` of the event.
  - `event: Event`
  - `entries: SummaryTicket[]`
  - `price: Integer`
